@@ -9,6 +9,7 @@ python3 scripts/shotspeak.py previs --options PATH/options.json --sequence PATH/
 ```
 
 Open the printed `index.html`. Scrub to the moment you want to inspect. Choose a camera or the top view.
+Human stand-ins show eyes and a facing arrow. The arrow turns with the stand-in.
 Open **Place and animate a camera**. Select **Add camera from current view** to create a separate camera.
 Set its lens, XYZ position, pan, tilt, and roll. Save keyframes to animate that camera.
 In **Camera ranges**, select which camera plays between two times. A new assignment replaces overlapping frames.
