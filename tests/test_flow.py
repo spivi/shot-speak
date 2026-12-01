@@ -499,7 +499,9 @@ class Walkthrough(unittest.TestCase):
                 self.assertGreaterEqual(len(S.slop_tells(tiers["bad"]["prompt"], check_missing=True)), 5, slug)
             else:
                 self.assertIn(f"](examples/{slug}/final_spec.md)", readme, slug)
-        self.assertTrue(readme.lstrip().startswith("# shot-speak\n\n> **\"I want my dog to do a bullet time thingy"))
+        self.assertTrue(readme.lstrip().startswith("# shot-speak\n"))
+        self.assertIn('> **"I want my dog to do a bullet time thingy', readme)
+        self.assertIn("](examples/multicamera-previs/README.md)", readme)
         lock = json.loads((ROOT / "examples" / "unclear-look" / "look_lock.json").read_text(encoding="utf-8"))
         self.assertIn(lock["approval"], readme)
 

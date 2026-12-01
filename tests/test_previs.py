@@ -146,7 +146,7 @@ class Solver(unittest.TestCase):
 
     def test_person_count_sides_and_facing(self):
         self.assertEqual([P.people_count(s) for s in ("a skateboarder", "two masked ninjas", "three friends", "4 dancers", "a crowd of 9 people")],
-                         [1, 2, 3, 4, 4])
+                         [1, 2, 3, 4, 8])
         fight = S.build_options("they fight", subject="two fighters", action="trading blows", setting="an alley")
         plan = P.solve(fight["options"][0], {k: fight[k] for k in ("subject", "action", "setting", "aspect")})
         left, right = plan["subjects"]

@@ -9,7 +9,7 @@ Subcommands
   deslop   Flag AI-slop tells in a prompt and print a rewritten starting point.
   choose   Pick or mix options and write the final shot spec and prompt block.
   blender-detect  Show the route for the optional blocking previs: mcp, headless or none.
-  previs   Build a grey-box blocking previs for each option in a local Blender (optional).
+  previs   Open a frame-addressed blocking plan in the local previs.js studio (optional).
   sequence Turn the picked option into several short shots with exact cut times.
 
 Python 3 standard library only. No request leaves the machine unless ``mock``
@@ -38,6 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalog as C  # noqa: E402
 import previs as P  # noqa: E402
+import previs_studio as JS  # noqa: E402
 
 VERSION = "0.2.0"
 DEFAULT_COUNT = 4
@@ -1674,8 +1675,8 @@ def choose(doc, pick, mix=None, action_text=None, previs=None, layout_ref=False)
         "AVOID: " + "; ".join(avoid_clauses(tells, user_choices(ctx))) + ".",
     ] + ([LAYOUT_LINE] if layout_ref else [])
     block = medium_text("\n".join(block), ctx)
-    if layout_ref and not previs:
-        raise Refusal("--layout-ref needs a previs for the picked option. Run 'previs' first.")
+    if layout_ref and (not previs or not previs["files"].get("still_start")):
+        raise Refusal("--layout-ref needs a verified layout still for the picked option. A browser studio alone is for review.")
     if previs and {"lens", "speed"} & set(mixed):
         previs = dict(previs, notes=previs["notes"] + ["The lens or the speed came from another option. Run 'previs' again for an exact frame."])
     problems = lint_prompt(block)
@@ -1711,10 +1712,11 @@ def render_choice(choice):
         lines += ["## Anti-slop advice", ""] + [f"- {f}" for f in choice["anti_slop_findings"]] + [""]
     if choice.get("previs"):
         files = choice["previs"]["files"]
-        lines += ["## Blocking previs", "", P.USE_RULE, ""]
+        lines += ["## Blocking previs", "", JS.USE_RULE if "studio" in files else P.USE_RULE, ""]
         lines += [f"- {role.replace('_', ' ')}: `previs/{path}`" for role, path in files.items()]
         lines += [f"- Note: {note}" for note in choice["previs"]["notes"]]
-        lines += ["", "Optional, and free: attach `previs/" + files.get("still_start", "") + "` as a layout reference or a start frame, "
+        if files.get("still_start"):
+            lines += ["", "Optional, and free: attach `previs/" + files.get("still_start", "") + "` as a layout reference or a start frame, "
                   "and `previs/" + files.get("still_end", "") + "` as an end frame, when the video tool accepts them.",
                   "Give the reference 1 job in the prompt. Check the generated take for grey surfaces, a checker floor or mannequin shapes.", ""]
     return "\n".join(lines)
@@ -2080,9 +2082,11 @@ def build_parser():
     blender_args(bd)
     bd.add_argument("--json", action="store_true")
 
-    pv = sub.add_parser("previs", help="Optional: a grey-box blocking previs for each option in a local Blender.")
+    pv = sub.add_parser("previs", help="Build a local previs.js studio from shot options or a saved sequence.")
     pv.add_argument("--options", required=True)
-    pv.add_argument("--route", default="auto", choices=("auto", "mcp", "headless", "none"))
+    pv.add_argument("--route", choices=("browser", "auto", "mcp", "headless", "none"),
+                    help="Default: browser. Other routes support archived Blender workflows.")
+    pv.add_argument("--sequence", help="Use the exact cut times in a sequence.json from the same options.")
     pv.add_argument("--only", help="Comma-separated option labels, for example B or A,C. Default: every option.")
     pv.add_argument("--size", type=int, default=P.DEFAULT_LONG_EDGE, help="Long edge of the stills in pixels.")
     pv.add_argument("--no-animatic", action="store_true", help="Do not write the short movie of the camera move.")
@@ -2159,8 +2163,21 @@ def cmd_previs(args, env):
         raise Refusal(f"--only: no such option. Options: {', '.join(o['label'] for o in doc['options'])}.")
     if not 240 <= args.size <= 1920:
         raise Refusal("--size: use 240 to 1920 pixels.")
+    route = args.route or ("auto" if args.blender or args.mcp_host or args.mcp_port or args.collect else "browser")
+    if route == "browser":
+        try:
+            sequence = json.loads(Path(args.sequence).read_text(encoding="utf-8")) if args.sequence else None
+            manifest = JS.publish(doc, out, only, args.size, sequence)
+        except (P.PrevisError, OSError, ValueError, KeyError, TypeError) as exc:
+            raise Refusal(str(exc))
+        print(f"PREVIS.JS · Open {out / 'index.html'} in a WebGL browser.")
+        print(f"Manifest: {out / 'previs.json'} · {len(manifest['options'])} options")
+        print(JS.USE_RULE)
+        return 0
+    if args.sequence:
+        raise Refusal("--sequence uses the browser route.")
     found = _detect_blender(args, env)
-    route = found["route"] if args.route == "auto" else args.route
+    route = found["route"] if route == "auto" else route
     if route == "headless" and not (found["blender"] and found["version"]):
         raise Refusal("Route 'headless' needs a local Blender. " + found["reason"])
     try:
@@ -2169,7 +2186,7 @@ def cmd_previs(args, env):
         raise Refusal(str(exc))
     statuses, skipped = {}, None
     if route == "none":
-        skipped = found["reason"] if args.route == "auto" else "The previs was skipped on request (--route none)."
+        skipped = found["reason"] if args.route != "none" else "The previs was skipped on request (--route none)."
         for option, _plan, _script in plans:
             statuses[option["label"]] = ("skipped", None)
     elif route == "mcp" and not args.collect:

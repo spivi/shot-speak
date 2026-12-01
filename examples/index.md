@@ -4,6 +4,7 @@ Read this file to find a worked example. Each guide shows the user's words, the 
 
 - [Example 1: "the bullet time thingy"](01-bullet-time/index.md): Read when you want a complete run, from the words to the final prompt block.
 - [Example 2: de-slop a prompt](02-deslop.md): Read when you want a generic prompt, its tells and the rewrite.
+- [Multicamera previs](multicamera-previs/README.md) builds and recuts an 8-second scene in the offline browser studio.
 
 The scenes below hold the files that the scripts wrote. Their `options.md` files are tool output:
 

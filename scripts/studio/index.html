@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>previs.js · Blocking studio</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="plan-data.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<main>
+<header><h1>previs.js <small>Blocking studio</small></h1><p id="brief"></p></header>
+<div class="bar"><label>Shot plan <select id="plan"></select></label><label>Camera <select id="view"></select></label><label>Light <select id="light"></select></label></div>
+<div class="work">
+  <section class="monitor" aria-label="Previs monitor">
+    <div id="stage"></div>
+    <div class="transport"><button id="play">Play</button><input id="frame" aria-label="Timeline" type="range" min="0" step="1"><output id="time"></output></div>
+    <p id="cue"></p>
+  </section>
+  <aside>
+    <details open>
+      <summary>Director notes</summary>
+      <p id="direction"></p>
+      <div id="cuts" class="rows"></div>
+      <div class="rows">
+        <label>Note scope
+          <select id="note-scope">
+            <option value="subscene">Current subscene</option>
+            <option value="frame">Current frame</option>
+          </select>
+        </label>
+      </div>
+      <p id="note-target"></p>
+      <label>Comment <textarea id="comment" rows="2" aria-describedby="note-target"></textarea></label>
+      <div class="bar"><button id="add-note">Add note</button><button id="export">Download cut and notes</button></div>
+      <ol id="notes"></ol>
+    </details>
+    <details><summary>Camera ranges</summary>
+    <form id="range" class="rows"><label>From (s) <input id="start" type="number" min="0" step="any" required></label><label>To (s) <input id="end" type="number" min="0" step="any" required></label>
+    <label>Camera <select id="assign"></select></label><button type="submit">Apply range</button></form>
+    <p id="range-status" role="status">The To time belongs to the next shot. A new range replaces any assignment within those times.</p>
+    <div id="ranges" class="rows"></div>
+    </details>
+    <details><summary>Place and animate a camera</summary>
+    <div class="rows"><label>Edit camera <select id="edit-camera"></select></label><button id="add-camera">Add camera from current view</button></div>
+    <div class="rows"><button id="copy">Copy view to selected camera</button><label>Lens preset <select id="lens"></select></label></div>
+    <div id="pose" class="fields"></div><div class="rows"><button id="keyframe">Save keyframe</button><button id="remove-key">Remove keyframe</button></div><div id="keys" class="rows"></div>
+    </details>
+    <details><summary>Frame export</summary><div class="rows"><button id="snapshot">Download current PNG</button><button id="layout">Download start and end PNGs</button></div></details>
+    <p id="status" role="status"></p>
+  </aside>
+</div>
+<footer>Local geometry and placeholder lighting for judging camera, timing, and positions.</footer>
+</main>
+</body>
+</html>

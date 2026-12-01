@@ -1,5 +1,7 @@
 # Blocking previs: when to use it and the routes
 
+> Archived still-rendering workflow. For current previs.js controls, see [Browser blocking previs](index.md).
+
 Read this file before you run `shotspeak.py previs`: when it helps, and which route to take.
 
 A blocking previs is a grey-box scene. It shows where the people stand, where the camera is, what the lens

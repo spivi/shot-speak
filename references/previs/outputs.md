@@ -1,5 +1,7 @@
 # Blocking previs: files and how to read them
 
+> Archived still-rendering workflow. For current previs.js controls, see [Browser blocking previs](index.md).
+
 Read this file when the command finished: which files exist, and how to check the frames.
 
 ## Files
