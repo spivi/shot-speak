@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### previs.js
+
+- The default `previs` command opens the sampled blocking plan in an offline browser studio.
+- Preview sequence cut times, compare lights, edit camera ranges and keyframes, and export timestamped notes.
+- Explicit legacy routes can reproduce archived Blender files.
+
 ### Medium-aware prompts, provider status checks and approval of the estimate
 
 - **The medium follows the user's words.** Live action stays the default, with the same prompts as before. Words such

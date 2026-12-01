@@ -411,9 +411,9 @@ def readme_walkthrough(data):
          + "- **Risks with AI video generators:** " + " ".join(recommended["risks"])),
     ]
     if t["previs"]:
-        steps.append(("6. Blocking previs (optional, free, local Blender)",
+        steps.append(("6. Blocking previs (optional, free, in your browser)",
                       fence(f"python3 scripts/shotspeak.py previs --options examples/{MAIN}/options.json", "sh")
-                      + f"\nThe frames are in example 1. {data['use_rule']}"))
+                      + "\nOpen the printed `index.html` to scrub, edit the camera, switch lights, and add notes. Use the scene to study framing, timing, and marks."))
     steps.append((f"{len(steps) + 1}. Pick and mix", f"> {data['session'][7]['text']}\n\n" + fence(picked["command"], "sh")
                   + f"\nThe final prompt block: [`examples/{MAIN}/final_spec.md`](examples/{MAIN}/final_spec.md)."))
     return "".join(details(title, body) for title, body in steps)

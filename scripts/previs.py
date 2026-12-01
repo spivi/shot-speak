@@ -43,7 +43,9 @@ ASPECT_RATIOS = {"16:9": (16, 9), "9:16": (9, 16), "1:1": (1, 1), "21:9": (21, 9
 
 # Identity colours for the chest band of each mannequin (RGB 0..1). The body stays grey.
 SUBJECT_COLOURS = [("orange", [0.90, 0.45, 0.10]), ("blue", [0.15, 0.40, 0.85]),
-                   ("green", [0.20, 0.65, 0.25]), ("purple", [0.55, 0.25, 0.75])]
+                   ("green", [0.20, 0.65, 0.25]), ("purple", [0.55, 0.25, 0.75]),
+                   ("stone", [0.84, 0.76, 0.63]), ("coral", [0.89, 0.43, 0.38]),
+                   ("teal", [0.16, 0.69, 0.67]), ("rose", [0.84, 0.50, 0.66])]
 
 # How each technique moves. Heights, distances and the lens come from the option's own words
 # (``placement`` and ``lens``), so a hand-edited option still gives a matching previs.
@@ -81,7 +83,8 @@ HEIGHT_WORDS = {"floor": 0.15, "ground": 0.15, "knee": 0.5, "hip": 1.0, "waist":
 _HEIGHT_RE = re.compile(r"on the (floor|ground)|(floor|ground|knee|hip|waist|chest|shoulder|eye|head)[- ]?(?:level|height)"
                         r"|(own) height|(\d+(?:\.\d+)?) m up", re.I)
 _DIST_RE = re.compile(r"(\d+(?:\.\d+)?)(?: to (\d+(?:\.\d+)?))? m (?:away|back|or more|beyond)", re.I)
-_PEOPLE_WORDS = {"one": 1, "a": 1, "an": 1, "two": 2, "both": 2, "pair": 2, "couple": 2, "three": 3, "trio": 3, "four": 4}
+_PEOPLE_WORDS = {"one": 1, "a": 1, "an": 1, "two": 2, "both": 2, "pair": 2, "couple": 2, "three": 3, "trio": 3, "four": 4,
+                 "five": 5, "six": 6, "seven": 7, "eight": 8}
 _OPPOSED_RE = re.compile(r"fight|duel|spar|punch|kick|strike|hit|attack|block|clash|wrestl|grappl|argu|confront|"
                          r"fac(e|es|ing) each other|face[- ]to[- ]face|stand[- ]?off|versus|against|opponent|rival", re.I)
 _JUMP_RE = re.compile(r"jump|leap|flip|mid[- ]?air|in the air|airborne|vault|dive|hop", re.I)
@@ -249,10 +252,13 @@ def people_count(subject):
     text = (subject or "").lower()
     match = re.search(r"\b(\d+)\b", text)
     if match:
-        return max(1, min(4, int(match.group(1))))
-    for word in re.findall(r"[a-z]+", text):
-        if word in _PEOPLE_WORDS:
+        return max(1, min(len(SUBJECT_COLOURS), int(match.group(1))))
+    words = re.findall(r"[a-z]+", text)
+    for word in words:
+        if _PEOPLE_WORDS.get(word, 0) > 1:
             return _PEOPLE_WORDS[word]
+    if any(word in _PEOPLE_WORDS for word in words):
+        return 1
     return 2 if re.search(r"\b(people|performers|friends|kids|fighters|dancers|men|women)\b", text) else 1
 
 
@@ -274,7 +280,9 @@ def infer_kind(movement):
 def subject_layout(count, opposed):
     """Feet positions and facing for each person, with the group centre at the origin."""
     if opposed and count >= 2:
-        spots = [([-0.55, 0.0], 0.0), ([0.55, 0.0], 180.0), ([1.9, 0.9], 180.0), ([2.1, -0.8], 180.0)][:count]
+        spots = [([-0.55, 0.0], 0.0), ([0.55, 0.0], 180.0), ([1.9, 0.9], 180.0), ([2.1, -0.8], 180.0)]
+        spots += [([3.15 + 0.95 * (i // 2), 1.08 if i % 2 == 0 else -1.02], 180.0) for i in range(max(0, count - 4))]
+        spots = spots[:count]
     else:
         spots = [([-(i * 1.2), 0.45 * i], 0.0) for i in range(count)]
     lead = spots[:2] if opposed else spots  # a fight stays centred on the first 2 people

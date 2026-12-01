@@ -1,30 +1,27 @@
 # shot-speak
 
-> **"I want my dog to do a bullet time thingy when I throw him a bone. Dramatically."**
->
-> You know exactly what you mean. Your video generator does not. It hears "dog", "dramatic" and "bullet time",
-> shrugs, and hands you a golden retriever floating in a soft glow while the camera circles him like a
-> bored shark. The dog looks straight at you. He knows it is bad, too.
->
-> The shot in your head has a name, a lens, a place for the camera and a reason for the light. You should not
-> need film school to get it. You need a translator who went, and who does not make you fill in a form.
+**Describe a shot. Compare camera options. Rehearse the cut in your browser.**
 
-**Say the shot in your own words. Get it back in film language.**
+Shot-speak is a skill for Claude Code and Codex. It turns a plain-language brief into shot options and a video prompt.
+Its command line also builds **previs.js**, an offline browser studio for camera blocking and coverage.
+
+[Installation](#install) · [Try the browser demo](https://spivi.github.io/shot-speak/docs/previs-demo/) · [Build the example locally](examples/multicamera-previs/README.md) · [Interactive walkthrough](https://spivi.github.io/shot-speak/docs/walkthrough/)
+
+> **"I want my dog to do a bullet time thingy when I throw him a bone. Dramatically."**
 
 ![An animated replay of a shot-speak session: the dog request, the plan, the check, the cost question, 4 option cards and the final prompt](docs/replay.svg)
 
-**[Try the interactive walkthrough](https://spivi.github.io/shot-speak/docs/walkthrough/)**: step through this session, click the 4
-options, try a mix, and compare a bad prompt with a good one. In a clone, the same page is `docs/walkthrough/index.html`.
+In the walkthrough, choose from 4 options, mix their camera and light decisions, and compare the prompts.
+To open the walkthrough from a clone, use `docs/walkthrough/index.html`.
 
-`shot-speak` is an agent skill for Claude Code and Codex. It turns words like "that swishy movement",
-"the bullet time thingy" or "make it look dramatic" into 3 to 4 real, different shot options.
-For each option you get:
+The skill turns requests such as "that swishy movement" or "make it look dramatic" into 3 or 4 distinct options.
+Each option includes the following:
 
-- a **mock still** that shows the framing, the lens feel, the light and the colour;
+- an optional **mock still** for the framing, lens, light and colour;
 - the **6 decisions** a film crew makes: camera movement, camera placement, lens, lighting, colour grade, speed;
 - a **plain explanation**: what the viewer feels, the pro term to learn, when to choose it;
 - the **risks with AI video generators**, and the words that reduce them;
-- a **1-line prompt** that works in any video generator. No model names, no brand names.
+- a **model-neutral prompt** you can adapt to a video generator.
 
 Then you pick 1, mix parts of 2, or ask for others. The skill returns a final shot spec and a ready prompt block.
 
@@ -34,8 +31,8 @@ It also does these things:
   keeps the name out of every prompt.
 - **Finds an unclear look with you.** For "epic but sad", it shows reference links and small rounds of mock
   stills until you say "that one".
-- **Blocking previs.** With a local Blender, it builds a grey-box scene for each option: the real lens, the
-  camera height, the camera path. It is free.
+- **Blocking previs.** Review camera options and sequences in previs.js.
+  Edit cameras and cuts, compare light presets, and export director notes with the cut.
 - **Sequences.** It writes a multi-shot prompt with exact cut times for a fight, a hit or a small scene.
 - **De-slop mode.** Paste a video prompt. The skill shows which parts give the generic "AI look" and rewrites them.
   A technique that you chose (fog in the story, a look into the lens for an interview) stays.
@@ -193,12 +190,12 @@ Nothing is sent before a clear yes.
 - **What the viewer feels:** The viewer gets a held breath: one instant, seen from more than one side.
 - **Risks with AI video generators:** A full 180 or 360 degree orbit turns faces into the lens and flips left and right on screen. Ask for about 130 degrees. Generators let frozen bodies float upward. Write 'real gravity, drifting only a hand's width'. The background behind the subject is invented during the move. Keep the place simple.
 </details>
-<details><summary><b>6. Blocking previs (optional, free, local Blender)</b></summary>
+<details><summary><b>6. Blocking previs (optional, free, in your browser)</b></summary>
 
 ```sh
 python3 scripts/shotspeak.py previs --options examples/dog-bullet-time/options.json
 ```
-The frames are in example 1. A previs frame controls framing, lens, camera path and where people stand. It never controls the look, the light, the colour or the identity of a person.
+Open the printed `index.html` to scrub, edit the camera, switch lights, and add notes. Use the scene to study framing, timing, and marks.
 </details>
 <details><summary><b>7. Pick and mix</b></summary>
 
@@ -280,9 +277,9 @@ git clone https://github.com/spivi/shot-speak.git ~/.codex/skills/shot-speak    
 git clone https://github.com/spivi/shot-speak.git .agents/skills/shot-speak      # Codex, 1 project
 ```
 
-- Python 3.10 or later (CI tests 3.11 to 3.14). No packages to install. The scripts use the standard library only.
-- Optional, for mock stills: an OpenAI or Higgsfield key, or an agent with an image tool. With neither, you get prompts to paste.
-- Optional, for the blocking previs: Blender 4.2 or later on the same machine (tested with 5.2). Without it, the skill skips the previs and says so.
+- Use Python 3.10 or later for the command line. The scripts use the standard library.
+- Use a browser with WebGL 2 for previs.js. The browser runtime is included in the repository.
+- To generate mock stills, use an optional image backend. The text-only path gives you prompts to paste.
 
 ## Quick start
 
@@ -296,21 +293,32 @@ python3 scripts/shotspeak.py detect                                  # which ima
 python3 scripts/shotspeak.py plan --phrase "the bullet time thingy where the camera swishes around them mid-air" \
   --subject "two masked ninjas" --action "at the top of a jump" --setting "a walled courtyard at sunset" \
   --out shotspeak_out/ninjas
-python3 scripts/shotspeak.py mock --options shotspeak_out/ninjas/options.json --dry-run   # prompts and cost, sends nothing
-python3 scripts/shotspeak.py mock --options shotspeak_out/ninjas/options.json --confirm FINGERPRINT   # paid: needs a key and the yes
-python3 scripts/shotspeak.py previs --options shotspeak_out/ninjas/options.json           # optional, free, local Blender
+python3 scripts/shotspeak.py mock --options shotspeak_out/ninjas/options.json --backend text --dry-run
+python3 scripts/shotspeak.py previs --options shotspeak_out/ninjas/options.json
 python3 scripts/shotspeak.py choose --options shotspeak_out/ninjas/options.json --pick B --mix light=C
 python3 scripts/shotspeak.py sequence --options shotspeak_out/ninjas/options.json --pick B --pattern build --seconds 10
 python3 scripts/shotspeak.py deslop --text "cinematic shot of a skateboarder, slow motion, camera orbiting around him, 4k"
 ```
 
-The output folder holds the cards (`options.md`), the stills, `receipts.json`, `previs/` and, after your choice, `final_spec.md`.
+Find the cards in `options.md`, the final prompt in `final_spec.md`, and the studio in `previs/`.
+For paid stills and the confirmation command, see [Backends, cost and privacy](#backends-cost-and-privacy).
 
 ## Blocking previs
 
-A mock still shows the look and guesses the geometry. A blocking previs is the opposite: grey boxes with the real
-numbers (lens, camera height, camera path, positions) in a local Blender. It is optional and free, it never opens
-the Blender window, and it never shows the look or a person's identity. Guide: [`references/previs/index.md`](references/previs/index.md).
+Run this command from the clone for a quick, keyless preview of the dog shot options.
+
+```sh
+python3 scripts/shotspeak.py previs --options examples/dog-bullet-time/options.json \
+  --out shotspeak_out/dog-previs
+```
+
+Open `shotspeak_out/dog-previs/index.html` in a WebGL 2 browser. The studio runs offline from this folder.
+Choose a camera or **Top view** and scrub the timeline. Add cameras, adjust their position and lens, and save keyframes.
+Assign a camera to a time range in the cut. Remove the range to restore the original camera for those frames.
+Switch light presets on the same frame. Add a note to a frame or a subscene, then download the cut and notes as JSON.
+
+Follow the [multicamera example](examples/multicamera-previs/README.md) to build and recut a complete 8-second scene.
+Use the [blocking guide](references/previs/index.md) for the studio controls and the local files.
 
 ## Backends, cost and privacy
 
@@ -386,9 +394,8 @@ Describe what you see in your own words.
 
 ## Status
 
-- Verified with live requests: the OpenAI image route (the 16 comparison images, November 2026) and the headless
-  Blender route (Blender 5.2, macOS). Not yet verified live: the Higgsfield image route, fal.ai, Replicate and the
-  Blender MCP route. Their request shapes are tested offline.
+- Verified with live requests: the OpenAI image route (the 16 comparison images, November 2026).
+- The local studio is checked with WebGL and the supplied numeric shot plans. Provider request shapes have offline tests.
 - The built-in phrase rules are in English. For another language, the agent translates the sentence first.
 
 ## Contributing
@@ -398,9 +405,8 @@ Add or change a technique, a lighting setup, a look recipe or a slop tell in `sc
 ```sh
 python3 scripts/build_references.py
 python3 scripts/build_examples.py
-python3 scripts/build_previs_examples.py   # only with a local Blender
 python3 scripts/build_walkthrough.py
-python3 -m unittest discover -s tests -v   # offline; the Blender test runs only with a local Blender
+python3 -m unittest discover -s tests -v
 ```
 
 Each build script also takes `--check`. Keep examples generic: no real people, no brand names, no film titles in prompts.

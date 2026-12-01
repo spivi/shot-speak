@@ -1,5 +1,7 @@
 # Blocking previs: what the scene contains
 
+> Archived still-rendering workflow. For current previs.js controls, see [Browser blocking previs](index.md).
+
 Read this file when you explain the grey scene, or write a `previs` object by hand.
 
 ## What the scene contains

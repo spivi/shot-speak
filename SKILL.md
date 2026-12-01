@@ -1,6 +1,6 @@
 ---
 name: shot-speak
-description: Turn a shot described in everyday words into real film language. Use when someone who does not know camera terms describes a shot, a camera move or a look for a video or an AI video prompt - "that swishy movement", "the bullet time thingy", "make it look dramatic", "zoom in on them in slo-mo", "the camera goes around them", "like a movie", "like that film" - or asks what a shot is called, which lens or lighting to use, or why their AI video looks fake, generic or "AI". Gives 3-4 distinct options (camera move, placement, lens, light, colour grade, speed), 1 mock still for each option, plain-language explanations, a model-agnostic prompt line, and a final shot spec. Also turns a named film look into name-free decisions, plans multi-shot action sequences, builds an optional Blender blocking previs, and checks and rewrites a pasted video prompt to remove AI-slop defaults in composition, lighting, lens and motion.
+description: Turn a shot described in everyday words into real film language. Use when someone who does not know camera terms describes a shot, a camera move or a look for a video or an AI video prompt - "that swishy movement", "the bullet time thingy", "make it look dramatic", "zoom in on them in slo-mo", "the camera goes around them", "like a movie", "like that film" - or asks what a shot is called, which lens or lighting to use, or why their AI video looks fake, generic or "AI". Gives 3-4 distinct options (camera move, placement, lens, light, colour grade, speed), 1 mock still for each option, plain-language explanations, a model-agnostic prompt line, and a final shot spec. Also turns a named film look into name-free decisions, plans multi-shot action sequences, builds browser blocking previs without Blender, and checks and rewrites a pasted video prompt to remove AI-slop defaults in composition, lighting, lens and motion.
 ---
 
 # shot-speak
@@ -46,7 +46,8 @@ Each step is a map, not a checklist. Open the file for a step only when you do t
    Open [look-references.md](references/flow/look-references.md), then
    [look-rounds-and-lock.md](references/flow/look-rounds-and-lock.md).
 3. **Mock stills.** Run `detect`, then use the route that fits. Open [mock-stills.md](references/flow/mock-stills.md).
-4. **Blocking previs (optional, free).** Open [previs/index.md](references/previs/index.md).
+4. **Blocking previs (optional, free).** Present the text options first. Then offer to open the selected plan in previs.js.
+   When the user accepts, build the local browser studio. Open [previs/index.md](references/previs/index.md).
 5. **Present.** Show each option with its image and its card. Open [present.md](references/flow/present.md).
 6. **Pick, mix, change.** Run `choose`. Open [choose.md](references/flow/choose.md).
 7. **More than 1 shot (optional).** Run `sequence`. Open [sequences/index.md](references/sequences/index.md).

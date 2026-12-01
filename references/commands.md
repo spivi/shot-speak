@@ -16,13 +16,13 @@ Read this file when you need the exact command, its options or the exit codes.
 | `shotspeak.py mock --options PATH --backend host` | Prints the prompts and file names for your own image tool. Sends nothing. |
 | `shotspeak.py mock --options PATH --backend text` | Copy-ready prompts and text diagrams. Sends nothing. |
 | `shotspeak.py mock --options PATH --import option_B=FILE` | Registers an image that the user made. |
-| `shotspeak.py blender-detect` | Shows the previs route: `mcp`, `headless` or `none`. Opens no window. |
-| `shotspeak.py previs --options PATH [--route R] [--only B]` | Builds the grey-box blocking previs and `previs/previs.json`. |
+| `shotspeak.py previs --options PATH [--sequence PATH] [--only B]` | Writes the offline previs.js studio and the hashed manifest. |
+| `shotspeak.py blender-detect` | Checks whether an archived Blender workflow can be rerun. |
 | `shotspeak.py choose --options PATH --pick B [--mix light=C] [--layout-ref]` | Writes the final shot spec and the prompt block. |
 | `shotspeak.py sequence --options PATH --pick B --pattern impact` | Writes a multi-shot prompt with exact cut times. |
 | `shotspeak.py deslop --text "..."` | Flags AI-slop tells in a prompt and prints a rewrite. A clean prompt comes back unchanged. |
 
-Exit codes: `0` done, or an optional stage was skipped; `1` a request or a Blender run failed; `2` refused or
+Exit codes: `0` done, or an optional stage was skipped; `1` a request or a preview run failed; `2` refused or
 not confirmed; `3` the anti-slop check has advice (`plan` only; advice never blocks a request).
 
 ## See also

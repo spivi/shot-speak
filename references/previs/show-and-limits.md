@@ -1,5 +1,7 @@
 # Blocking previs: show it, the layout reference and limits
 
+> Archived still-rendering workflow. For current previs.js controls, see [Browser blocking previs](index.md).
+
 Read this file when you show previs stills, use one as a layout reference, or state its limits.
 
 ## How to show it
