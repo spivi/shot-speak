@@ -317,7 +317,7 @@ Choose a camera or **Top view** and scrub the timeline. Add cameras, adjust thei
 Assign a camera to a time range in the cut. Remove the range to restore the original camera for those frames.
 Switch light presets on the same frame. Add a note to a frame or a subscene, then download the cut and notes as JSON.
 
-Follow the [multicamera example](examples/multicamera-previs/README.md) to build and recut a complete 8-second scene.
+Build and recut [Green Light](examples/multicamera-previs/README.md), a 15-second example with four performers, six cameras, and seven cuts.
 Use the [blocking guide](references/previs/index.md) for the studio controls and the local files.
 
 ## Backends, cost and privacy

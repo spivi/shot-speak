@@ -26,3 +26,4 @@ jobs:
           python scripts/build_references.py --check
           python scripts/build_examples.py --check
           python scripts/build_walkthrough.py --check
+          python examples/multicamera-previs/build.py --check

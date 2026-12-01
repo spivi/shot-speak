@@ -7,6 +7,7 @@
 - The default `previs` command opens the sampled blocking plan in an offline browser studio.
 - Preview sequence cut times, compare lights, edit camera ranges and keyframes, and export timestamped notes.
 - Explicit legacy routes can reproduce archived Blender files.
+- Green Light is a 15-second browser example with four crew, six cameras, and seven cuts.
 
 ### Medium-aware prompts, provider status checks and approval of the estimate
 

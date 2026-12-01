@@ -88,7 +88,11 @@ def package(doc, only=None, size=P.DEFAULT_LONG_EDGE, sequence=None):
 
 
 def publish(doc, out, only=None, size=P.DEFAULT_LONG_EDGE, sequence=None):
-    payload = package(doc, only, size, sequence)
+    return write_studio(package(doc, only, size, sequence), out)
+
+
+def write_studio(payload, out):
+    """Write the offline studio for a sampled plan."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     for name in ARTIFACTS[:4]:
